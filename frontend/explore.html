@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Designs | Roomify – Smart Interior Designer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="roomify-navbar-mount"></div>
+
+  <header class="page-banner">
+    <div class="container">
+      <div class="row align-items-end g-4">
+        <div class="col-lg-7">
+          <span class="eyebrow-tag mb-3">Curated Lookbook</span>
+          <h1 class="display-4 mb-2">Explore Interior Collections</h1>
+          <p class="text-muted mb-0" style="max-width: 560px;">
+            Browse editorial room concepts across six signature aesthetics. Inspect materials, save favorites, or open any look directly in the interactive studio.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="input-group shadow-sm rounded-3 overflow-hidden">
+            <span class="input-group-text bg-white border-end-0 ps-3"><i class="bi bi-search text-muted"></i></span>
+            <input type="search" id="exploreSearchInput" class="form-control border-start-0 py-3" placeholder="Search by room, designer, material, or title...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-padding pt-5">
+    <div class="container">
+      <!-- Category & Room Filters -->
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+        <div class="d-flex flex-wrap gap-2" id="styleFilterBar">
+          <button class="filter-pill active" data-style="All">All Styles</button>
+          <button class="filter-pill" data-style="Modern">Modern</button>
+          <button class="filter-pill" data-style="Minimalist">Minimalist</button>
+          <button class="filter-pill" data-style="Luxury">Luxury</button>
+          <button class="filter-pill" data-style="Scandinavian">Scandinavian</button>
+          <button class="filter-pill" data-style="Traditional">Traditional</button>
+          <button class="filter-pill" data-style="Contemporary">Contemporary</button>
+        </div>
+
+        <div class="d-flex gap-2 align-items-center">
+          <select id="roomFilterSelect" class="form-select form-select-luxury form-select-sm" style="min-width: 165px;">
+            <option value="All">All Rooms</option>
+            <option value="Living Room">Living Room</option>
+            <option value="Bedroom">Bedroom</option>
+            <option value="Kitchen">Kitchen</option>
+            <option value="Bathroom">Bathroom</option>
+            <option value="Office Room">Office Room</option>
+            <option value="Dining Room">Dining Room</option>
+          </select>
+          <select id="sortFilterSelect" class="form-select form-select-luxury form-select-sm" style="min-width: 165px;">
+            <option value="featured">Sort: Featured</option>
+            <option value="budget-asc">Budget: Low to High</option>
+            <option value="budget-desc">Budget: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="small text-muted" id="exploreResultCount">Showing 12 curated designs</span>
+        <button id="resetExploreFiltersBtn" class="btn btn-link btn-sm text-decoration-none d-none" style="color: var(--accent-bronze);">
+          <i class="bi bi-arrow-counterclockwise me-1"></i>Clear filters
+        </button>
+      </div>
+
+      <div class="row g-4" id="exploreDesignsGrid"></div>
+    </div>
+  </main>
+
+  <!-- View Design Details Modal -->
+  <div class="modal fade" id="designDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-content-luxury shadow-lg">
+        <div class="modal-body p-0" id="designDetailModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="roomify-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>
