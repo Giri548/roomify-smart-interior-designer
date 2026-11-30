@@ -1,0 +1,147 @@
+{
+  "roomCategories": [
+    {
+      "id": "living-room",
+      "name": "Living Room",
+      "dimensions": "22 × 18 ft · High Ceiling",
+      "designCount": 42,
+      "image": "https://images.unsplash.com/photo-1617806372549-3b1097c6d7e2?auto=format&fit=crop&w=1200&q=85"
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "dimensions": "16 × 14 ft · Master Suite",
+      "designCount": 34,
+      "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJiZWRyb29tX2hvbWVfbHV4dXJ5XzE1OTcxMDMtaW1hZ2Uta3ljaTZ4enkuanBn.jpg"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "dimensions": "18 × 15 ft · Open Island",
+      "designCount": 28,
+      "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDY3MjMyLWltYWdlLWt3dnk2OGI1LmpwZw.jpg"
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom",
+      "dimensions": "12 × 10 ft · Spa Wetroom",
+      "designCount": 21,
+      "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmwxOTUwODU5MjIxMC1pbWFnZS1reWJlbjczbS5qcGc.jpg"
+    },
+    {
+      "id": "office-room",
+      "name": "Office Room",
+      "dimensions": "14 × 12 ft · Private Study",
+      "designCount": 19,
+      "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMxNjg2MC1pbWFnZS1rd3Z3b2txbi5qcGc.jpg"
+    },
+    {
+      "id": "dining-room",
+      "name": "Dining Room",
+      "dimensions": "18 × 14 ft · Formal Hosting",
+      "designCount": 25,
+      "image": "https://images.unsplash.com/photo-1723627390002-e6cf868e631c?auto=format&fit=crop&w=1200&q=85"
+    }
+  ],
+  "designs": [
+    {
+      "id": "des-1",
+      "title": "The Travertine & Linen Sanctuary",
+      "category": "Luxury",
+      "room": "Living Room",
+      "designer": "Sienna Moreau",
+      "budget": 14800,
+      "featured": true
+    },
+    {
+      "id": "des-2",
+      "title": "Kyoto Minimalist Residence",
+      "category": "Minimalist",
+      "room": "Living Room",
+      "designer": "Kenji Takahashi",
+      "budget": 11200,
+      "featured": true
+    },
+    {
+      "id": "des-3",
+      "title": "Copenhagen Nordic Loft",
+      "category": "Scandinavian",
+      "room": "Living Room",
+      "designer": "Freja Lindqvist",
+      "budget": 9800,
+      "featured": true
+    }
+  ],
+  "furniture": [
+    {
+      "id": "furn-sofa-1",
+      "name": "Boucle Cloud Sectional",
+      "category": "Sofas",
+      "material": "Ivory French Boucle & Oak",
+      "price": 3450
+    },
+    {
+      "id": "furn-bed-1",
+      "name": "Annibale Canopy King Bed",
+      "category": "Beds",
+      "material": "Carved Walnut & Linen",
+      "price": 1899
+    },
+    {
+      "id": "furn-table-1",
+      "name": "Travertine Plinth Coffee Table",
+      "category": "Tables",
+      "material": "Honed Italian Travertine",
+      "price": 1380
+    },
+    {
+      "id": "furn-chair-1",
+      "name": "Cognac Saddle Lounge Chair",
+      "category": "Chairs",
+      "material": "Full-Grain Leather & Ash",
+      "price": 1190
+    }
+  ],
+  "users": [
+    {
+      "id": "user-claire",
+      "name": "Claire Laurent",
+      "email": "claire@roomify.design",
+      "password": "Claire@123",
+      "role": "user",
+      "preferredStyle": "Luxury"
+    },
+    {
+      "id": "user-admin",
+      "name": "Marcus Sterling",
+      "email": "admin@roomify.design",
+      "password": "Admin@123",
+      "role": "admin",
+      "preferredStyle": "Contemporary"
+    }
+  ],
+  "savedDesigns": [
+    {
+      "id": "saved-101",
+      "userId": "user-claire",
+      "name": "Sunlit Travertine Living Room",
+      "roomId": "living-room",
+      "theme": "Luxury",
+      "wallColor": "sand-dune",
+      "flooring": "calacatta",
+      "lighting": "warm-chandelier",
+      "totalEstimate": 6020
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "enq-1",
+      "name": "Evelyn Hart",
+      "email": "evelyn.hart@ateliermail.com",
+      "subject": "Penthouse Living Room Styling",
+      "message": "Looking to pair European oak floors with bespoke boucle sofas.",
+      "status": "New",
+      "createdAt": "2026-11-28"
+    }
+  ]
+}
