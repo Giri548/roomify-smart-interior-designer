@@ -1,0 +1,10 @@
+﻿[data-roomify-palette="espresso"] {
+  --bg-cream: #F3ECE3;
+  --accent-bronze: #6B4C35;
+}
+
+[data-roomify-palette="nordic"] {
+  --bg-cream: #F7F7F5;
+  --bg-beige: #EAE9E4;
+  --accent-bronze: #6F7B6E;
+}
