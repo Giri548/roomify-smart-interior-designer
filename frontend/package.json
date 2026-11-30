@@ -1,0 +1,9 @@
+{
+  "name": "roomify-frontend",
+  "version": "1.0.0",
+  "description": "Roomify Smart Interior Designer static frontend (HTML5, CSS3, Bootstrap 5, JavaScript)",
+  "scripts": {
+    "lint:js": "node -e \"const fs=require('fs'),cp=require('child_process');fs.readdirSync('./js').forEach(f=>cp.execFileSync(process.execPath,['--check','./js/'+f]))\""
+  },
+  "license": "MIT"
+}
