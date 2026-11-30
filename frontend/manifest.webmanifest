@@ -1,0 +1,8 @@
+﻿{
+  "name": "Roomify – Smart Interior Designer",
+  "short_name": "Roomify",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#151311"
+}
