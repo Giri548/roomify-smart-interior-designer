@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Design Studio | Roomify – Smart Interior Designer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <div id="roomify-navbar-mount"></div>
+
+  <main class="studio-shell">
+    <div class="container-fluid px-lg-4 px-xl-5">
+      <!-- Top Studio Action Bar -->
+      <div class="studio-topbar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div>
+            <span class="small text-uppercase fw-semibold d-block" style="font-size:0.68rem; letter-spacing:0.16em; color: var(--accent-bronze);">Interactive Atelier</span>
+            <h1 class="h4 mb-0" id="studioHeading">Design Studio</h1>
+          </div>
+          <div class="vr d-none d-md-block"></div>
+          <div class="d-flex align-items-center gap-2">
+            <label for="studioRoomSelect" class="small text-muted fw-medium d-none d-sm-inline">Room:</label>
+            <select id="studioRoomSelect" class="form-select form-select-sm form-select-luxury" style="min-width: 155px;"></select>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" id="toggleCompareBtn" class="btn btn-sm btn-luxury-outline px-3 py-2">
+            <i class="bi bi-layout-split me-1"></i> Before / After
+          </button>
+          <button type="button" id="resetStudioBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+          </button>
+          <button type="button" id="openSaveModalBtn" class="btn btn-sm btn-luxury-dark px-4 py-2">
+            <i class="bi bi-bookmark-check me-1"></i> Save Design
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace -->
+      <div class="row g-4">
+        <!-- Left: Live Room Preview Stage -->
+        <div class="col-lg-8">
+          <div class="studio-stage-card">
+            <div class="studio-viewport" id="studioViewport">
+              <!-- BEFORE LAYER (untouched base room) -->
+              <div class="studio-layer-before" id="studioBeforeLayer">
+                <img src="" alt="Original room before styling" class="studio-base-img" id="beforeBaseImg">
+              </div>
+
+              <!-- AFTER LAYER (live customized room) -->
+              <div class="studio-layer-after" id="studioAfterLayer">
+                <img src="" alt="Live customized room preview" class="studio-base-img" id="afterBaseImg">
+                <div class="studio-wall-overlay" id="studioWallOverlay"></div>
+                <div class="studio-floor-overlay" id="studioFloorOverlay"></div>
+                <div class="studio-lighting-overlay" id="studioLightingOverlay"></div>
+                <div class="studio-fixture-badge" id="studioFixtureBadge">
+                  <i class="bi bi-lamp-fill" style="color: var(--accent-gold);"></i>
+                  <span id="fixtureBadgeLabel">Warm Chandelier Glow</span>
+                </div>
+                <div class="studio-staged-items" id="studioStagedItems"></div>
+              </div>
+
+              <!-- Before / After Tags & Draggable Handle -->
+              <span class="ba-tag ba-tag-before" id="baBeforeTag">Before</span>
+              <span class="ba-tag ba-tag-after" id="baAfterTag">After · Roomify</span>
+              <div class="ba-divider" id="baDivider" role="slider" aria-label="Before and After comparison slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+                <div class="ba-handle"><i class="bi bi-arrows-expand"></i></div>
+              </div>
+            </div>
+
+            <!-- Live Specification Summary Strip -->
+            <div class="row g-3 mt-2 pt-2 align-items-center">
+              <div class="col-md-8">
+                <div class="d-flex flex-wrap gap-3 small">
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span class="rounded-circle border" id="summaryWallDot" style="width:14px;height:14px;display:inline-block;"></span>
+                    <strong>Wall:</strong> <span id="summaryWallText" class="text-muted">Sandstone Cream</span>
+                  </span>
+                  <span><strong>Floor:</strong> <span id="summaryFloorText" class="text-muted">White Oak</span></span>
+                  <span><strong>Theme:</strong> <span id="summaryThemeText" class="text-muted">Warm Luxury</span></span>
+                </div>
+              </div>
+              <div class="col-md-4 text-md-end">
+                <span class="small text-muted">Curated Pieces: </span>
+                <strong id="summaryBudgetText" style="color: var(--accent-espresso);">$0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Placed Furniture Quick Strip (Allows swapping furniture images or removing) -->
+          <div class="studio-stage-card mt-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="mb-0 fw-semibold small text-uppercase" style="letter-spacing:0.12em;">
+                <i class="bi bi-arrows-move me-1"></i> Active Furniture in Room <span class="text-muted fw-normal text-capitalize">(Drag pieces directly on preview or cycle image below)</span>
+              </h6>
+              <span class="badge rounded-pill text-bg-light border" id="placedCountBadge">0 items</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2" id="activeFurnitureTray"></div>
+          </div>
+        </div>
+
+        <!-- Right: Studio Customization Controls -->
+        <div class="col-lg-4">
+          <div class="studio-controls-panel">
+            <div class="studio-tabs" role="tablist">
+              <button class="studio-tab-btn active" data-tab="walls"><i class="bi bi-palette"></i> Walls</button>
+              <button class="studio-tab-btn" data-tab="floor"><i class="bi bi-grid-3x3"></i> Floor</button>
+              <button class="studio-tab-btn" data-tab="furniture"><i class="bi bi-couch"></i> Furniture</button>
+              <button class="studio-tab-btn" data-tab="lighting"><i class="bi bi-lightbulb"></i> Light</button>
+              <button class="studio-tab-btn" data-tab="themes"><i class="bi bi-stars"></i> Themes</button>
+            </div>
+
+            <div class="studio-panel-body">
+              <!-- TAB 1: WALLS -->
+              <div class="studio-tab-pane" id="tab-walls">
+                <h6 class="fw-semibold mb-1">Curated Wall Palettes</h6>
+                <p class="small text-muted mb-3">Select an architectural paint shade to preview wall ambience.</p>
+                <div class="row g-3 mb-4" id="wallSwatchesGrid"></div>
+
+                <div class="p-3 rounded-3" style="background: var(--bg-cream); border: 1px solid var(--border-subtle);">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="customWallColorPicker" class="small fw-semibold">Custom Paint Shade</label>
+                    <span class="small text-muted" id="customHexLabel">#E8D8C3</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <input type="color" id="customWallColorPicker" class="form-control form-control-color" value="#E8D8C3" title="Pick custom wall color">
+                    <span class="small text-muted">Apply any bespoke hex tone</span>
+                  </div>
+                  <label for="wallIntensityRange" class="small fw-semibold d-flex justify-content-between">
+                    <span>Paint Tint Intensity</span>
+                    <span id="wallIntensityVal">38%</span>
+                  </label>
+                  <input type="range" class="form-range" id="wallIntensityRange" min="10" max="65" value="38">
+                </div>
+              </div>
+
+              <!-- TAB 2: FLOORING -->
+              <div class="studio-tab-pane d-none" id="tab-floor">
+                <h6 class="fw-semibold mb-1">Flooring Materials</h6>
+                <p class="small text-muted mb-3">Change hardwood, marble, travertine, or terrazzo floor surfaces.</p>
+                <div class="row g-2" id="flooringOptionsGrid"></div>
+              </div>
+
+              <!-- TAB 3: FURNITURE -->
+              <div class="studio-tab-pane d-none" id="tab-furniture">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-semibold mb-0">Furniture Catalog</h6>
+                  <span class="small text-muted">Click to add/remove</span>
+                </div>
+                <div class="d-flex flex-wrap gap-1 mb-3" id="furnCategoryFilter">
+                  <button class="filter-pill py-1 px-2 active" data-fcat="All" style="font-size:0.75rem;">All</button>
+                  <button class="filter-pill py-1 px-2" data-fcat="Sofas" style="font-size:0.75rem;">Sofas</button>
+                  <button class="filter-pill py-1 px-2" data-fcat="Beds" style="font-size:0.75rem;">Beds</button>
+                  <button class="filter-pill py-1 px-2" data-fcat="Tables" style="font-size:0.75rem;">Tables</button>
+                  <button class="filter-pill py-1 px-2" data-fcat="Chairs" style="font-size:0.75rem;">Chairs</button>
+                </div>
+                <div class="d-flex flex-column gap-2" id="furnitureCatalogList"></div>
+              </div>
+
+              <!-- TAB 4: LIGHTING -->
+              <div class="studio-tab-pane d-none" id="tab-lighting">
+                <h6 class="fw-semibold mb-1">Atelier Lighting Styles</h6>
+                <p class="small text-muted mb-3">Shift light warmth, fixtures, and evening ambience.</p>
+                <div class="d-flex flex-column gap-2 mb-3" id="lightingOptionsList"></div>
+                <div class="p-3 rounded-3" style="background: var(--bg-cream); border: 1px solid var(--border-subtle);">
+                  <label for="lightDimmerRange" class="small fw-semibold d-flex justify-content-between">
+                    <span>Ambient Brightness</span>
+                    <span id="lightDimmerVal">100%</span>
+                  </label>
+                  <input type="range" class="form-range" id="lightDimmerRange" min="70" max="125" value="100">
+                </div>
+              </div>
+
+              <!-- TAB 5: THEMES -->
+              <div class="studio-tab-pane d-none" id="tab-themes">
+                <h6 class="fw-semibold mb-1">One-Click Interior Themes</h6>
+                <p class="small text-muted mb-3">Apply a cohesive wall, flooring, and lighting direction instantaneously.</p>
+                <div class="d-flex flex-column gap-2" id="themesOptionsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Save Custom Design Modal -->
+  <div class="modal fade" id="saveDesignModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-luxury shadow-lg">
+        <div class="modal-header border-0 pb-0 px-4 pt-4">
+          <div>
+            <span class="eyebrow-tag mb-2">Save to Portfolio</span>
+            <h4 class="modal-title" id="saveModalTitle">Save Custom Room Design</h4>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="saveDesignForm" novalidate>
+          <div class="modal-body px-4 py-3">
+            <div class="mb-3">
+              <label for="designTitleInput" class="form-label small fw-semibold">Design Name</label>
+              <input type="text" class="form-control form-control-luxury" id="designTitleInput" placeholder="e.g. Sunlit Travertine Living Room" required>
+              <div class="invalid-feedback">Please name your design before saving.</div>
+            </div>
+            <div class="mb-3">
+              <label for="designNotesInput" class="form-label small fw-semibold">Styling Notes</label>
+              <textarea class="form-control form-control-luxury" id="designNotesInput" rows="3" placeholder="Materials, mood, or spatial notes..."></textarea>
+            </div>
+            <div class="p-3 rounded-3 small" style="background: var(--bg-beige);" id="saveModalSummary"></div>
+          </div>
+          <div class="modal-footer border-0 px-4 pb-4">
+            <button type="button" class="btn btn-luxury-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-luxury-dark px-4">
+              <i class="bi bi-check2-circle me-1"></i> Save to My Designs
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swap Furniture Image Modal -->
+  <div class="modal fade" id="swapFurnitureModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-luxury shadow-lg">
+        <div class="modal-header border-0 px-4 pt-4 pb-2">
+          <h5 class="modal-title">Change Furniture Piece / Image</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 pb-4" id="swapFurnitureModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="roomify-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
