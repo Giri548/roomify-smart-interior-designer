@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Roomify – Interactive Design Studio Styles
+   ========================================================================== */
+
+.studio-shell {
+  min-height: calc(100vh - 70px);
+  background: var(--bg-cream);
+  padding: 24px 0 48px;
+}
+
+.studio-topbar {
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Studio Canvas Stage */
+.studio-stage-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.studio-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 360px;
+  max-height: 600px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #1a1714;
+  user-select: none;
+}
+
+/* Before / After Split Layers */
+.studio-layer-before,
+.studio-layer-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.studio-layer-after {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.05s linear;
+}
+
+.studio-base-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.45s ease;
+}
+
+/* Dynamic Wall Paint Tint Layer (blended softly over architectural walls) */
+.studio-wall-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: background-color 0.4s ease, opacity 0.4s ease;
+}
+
+/* Dynamic Lighting Atmosphere Layer */
+.studio-lighting-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.5s ease, opacity 0.5s ease;
+}
+
+/* Flooring Strip & Perspective Preview Band */
+.studio-floor-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  pointer-events: none;
+  opacity: 0;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.92) 45%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.92) 45%, rgba(0,0,0,0) 100%);
+  transition: all 0.4s ease;
+}
+
+/* Interactive Furniture Staging Elements on Canvas */
+.studio-staged-items {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.staged-furniture-pin {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 4;
+}
+.staged-furniture-pin:active {
+  cursor: grabbing;
+  transform: scale(1.04);
+}
+
+.staged-item-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  width: 118px;
+  text-align: center;
+}
+.staged-item-card img {
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.staged-item-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-obsidian);
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.staged-item-sub {
+  font-size: 0.6rem;
+  color: var(--accent-bronze);
+  font-weight: 600;
+}
+
+/* Ceiling Lighting Fixture Badge */
+.studio-fixture-badge {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(21, 19, 17, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--bg-white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Before/After Slider Handle */
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--bg-white);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.55);
+  z-index: 8;
+  cursor: ew-resize;
+  display: none;
+}
+.ba-divider.active {
+  display: block;
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--text-obsidian);
+  color: var(--bg-white);
+  border: 2.5px solid var(--bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.ba-tag {
+  position: absolute;
+  bottom: 16px;
+  background: rgba(21, 19, 17, 0.76);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  z-index: 7;
+  pointer-events: none;
+  display: none;
+}
+.ba-tag.active { display: inline-block; }
+.ba-tag-before { left: 16px; }
+.ba-tag-after { right: 16px; }
+
+/* Studio Controls Sidebar */
+.studio-controls-panel {
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.studio-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-cream);
+  padding: 6px;
+  gap: 4px;
+}
+.studio-tab-btn {
+  flex: 1 0 auto;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.studio-tab-btn.active {
+  background: var(--text-obsidian);
+  color: var(--bg-white);
+}
+
+.studio-panel-body {
+  padding: 20px;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+/* Color & Material Swatches */
+.wall-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.wall-swatch:hover {
+  transform: scale(1.06);
+}
+.wall-swatch.active {
+  border: 3px solid var(--text-obsidian);
+  box-shadow: 0 0 0 3px var(--accent-gold);
+}
+
+.material-option {
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  background: var(--bg-cream);
+}
+.material-option:hover {
+  border-color: var(--accent-bronze);
+}
+.material-option.active {
+  border-color: var(--text-obsidian);
+  background: var(--bg-beige);
+  box-shadow: 0 6px 16px -6px rgba(21, 19, 17, 0.2);
+}
+
+.material-preview-chip {
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 8px;
+}
+
+/* Furniture Picker Card */
+.furniture-pick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-white);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.furniture-pick-card:hover {
+  border-color: var(--accent-bronze);
+  background: var(--bg-cream);
+}
+.furniture-pick-card.active {
+  border-color: var(--text-obsidian);
+  background: var(--bg-beige);
+}
+.furniture-pick-card img {
+  width: 64px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+  .studio-viewport {
+    min-height: 290px;
+  }
+  .staged-item-card {
+    width: 92px;
+  }
+  .staged-item-card img {
+    height: 52px;
+  }
+}
