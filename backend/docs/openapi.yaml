@@ -1,0 +1,23 @@
+﻿openapi: 3.0.3
+info:
+  title: Roomify Smart Interior Designer API
+  version: 1.0.0
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service operational
+  /api/designs:
+    get:
+      summary: List curated designs
+      responses:
+        '200':
+          description: Array of curated designs
+  /api/admin/stats:
+    get:
+      summary: Admin KPI summary
+      responses:
+        '200':
+          description: Aggregated metrics
