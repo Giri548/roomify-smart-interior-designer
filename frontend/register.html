@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Roomify – Smart Interior Designer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-wrapper row g-0">
+    <!-- Left Visual Luxury Panel -->
+    <div class="col-lg-6 d-none d-lg-block auth-visual-col">
+      <img src="https://images.unsplash.com/photo-1688912741262-3722700fd39c?auto=format&fit=crop&w=1400&q=85" alt="Modern designer sofa and sunlit living room">
+      <div class="auth-visual-overlay">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark" style="background: var(--accent-bronze); color: #fff;">R</span>
+            <span class="brand-text">
+              <span class="brand-name text-white">Roomify</span>
+              <span class="brand-sub" style="color: var(--accent-gold);">Atelier &amp; Studio</span>
+            </span>
+          </a>
+        </div>
+        <div>
+          <span class="eyebrow-tag mb-3" style="background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28);">
+            Start Your Design Journey
+          </span>
+          <h1 class="display-4 text-white mb-3">Tailor every wall, floor &amp; silhouette.</h1>
+          <p class="mb-4" style="color: rgba(250,247,242,0.82); max-width: 440px;">
+            Join homeowners, architects, and stylists using Roomify to visualize cohesive room transformations in minutes.
+          </p>
+          <div class="d-flex gap-4 text-white small">
+            <div><strong class="d-block fs-5">6</strong>Room Typologies</div>
+            <div><strong class="d-block fs-5">40+</strong>Curated Finishes</div>
+            <div><strong class="d-block fs-5">Live</strong>Before &amp; After</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5" style="background: var(--bg-cream);">
+      <div class="w-100" style="max-width: 460px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <a href="index.html" class="small fw-semibold text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Home</a>
+          <a href="login.html" class="small fw-semibold" style="color: var(--accent-bronze);">Sign In &rarr;</a>
+        </div>
+
+        <h2 class="display-6 mb-2">Create Your Studio Account</h2>
+        <p class="text-muted mb-4">Save custom room concepts, curate moodboards, and personalize your profile.</p>
+
+        <div id="regErrorBox" class="alert alert-danger rounded-3 py-2 small d-none" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="mb-3">
+            <label for="regName" class="form-label small fw-semibold">Full Name</label>
+            <input type="text" class="form-control form-control-luxury" id="regName" placeholder="e.g. Elena Vance" required>
+            <div class="invalid-feedback">Full name must be at least 2 characters.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="regEmail" class="form-label small fw-semibold">Email Address</label>
+            <input type="email" class="form-control form-control-luxury" id="regEmail" placeholder="elena@example.com" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="regStyle" class="form-label small fw-semibold">Preferred Interior Aesthetic</label>
+            <select class="form-select form-select-luxury" id="regStyle">
+              <option value="Luxury">Warm Luxury</option>
+              <option value="Modern">Modern Organic</option>
+              <option value="Minimalist">Minimalist Calm</option>
+              <option value="Scandinavian">Scandinavian</option>
+              <option value="Contemporary">Contemporary</option>
+              <option value="Traditional">Classic Traditional</option>
+            </select>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="regPassword" class="form-label small fw-semibold">Password</label>
+              <input type="password" class="form-control form-control-luxury" id="regPassword" placeholder="Min. 6 characters" required>
+              <div class="invalid-feedback">Password must be at least 6 characters.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="regConfirmPassword" class="form-label small fw-semibold">Confirm Password</label>
+              <input type="password" class="form-control form-control-luxury" id="regConfirmPassword" placeholder="Repeat password" required>
+              <div class="invalid-feedback">Passwords do not match.</div>
+            </div>
+          </div>
+
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="regTerms" required>
+            <label class="form-check-label small text-muted" for="regTerms">
+              I agree to Roomify's studio terms and local workspace storage.
+            </label>
+            <div class="invalid-feedback">Please accept the studio terms to continue.</div>
+          </div>
+
+          <button type="submit" class="btn btn-luxury-dark w-100 py-3 mb-3">
+            Create Studio Account <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="text-center small text-muted mb-0">
+          Already have an account? <a href="login.html" class="fw-semibold" style="color: var(--accent-bronze);">Sign in here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
